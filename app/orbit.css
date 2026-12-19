@@ -2,53 +2,10 @@
 @font-face{font-family:"Orbit Newsreader";font-style:normal;font-display:swap;font-weight:500;src:url(/orbit/font21300.woff2) format("woff2")}
 @font-face{font-family:"Orbit Newsreader";font-style:italic;font-display:swap;font-weight:400;src:url(/orbit/font20704.woff2) format("woff2")}
 :where(.oh *){box-sizing:border-box;margin:0;padding:0}
-.oh .scene{left:0;top:0;width:1440px;height:981px;perspective:1980px;perspective-origin:907px 747px;pointer-events:none}
-.oh .world{position:absolute;inset:0;transform-style:preserve-3d}
 .oh .man{position:absolute;left:359px;top:462px;width:720px;height:537px;max-width:none;transform:translateZ(0)}
-.oh .ringwrap{position:absolute;left:729px;top:689px;width:0;height:0;transform-style:preserve-3d}
-.oh .orb{position:absolute;left:0;top:0;transform-style:preserve-3d;transform:rotateX(15.7deg) rotateZ(-2.8deg)}
-.oh .spin,.oh .pnl{position:absolute;left:0;top:0;transform-style:preserve-3d}
-.oh .path{position:absolute;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(30,30,30,.15);clip-path:inset(0 0 50% 0)}
-.oh .st{position:absolute;overflow:hidden;transition:opacity .5s}
-.oh .pn{position:absolute;left:0;top:0;border-radius:14px;overflow:hidden}
-.oh .pn.glass{background:linear-gradient(100deg,#efefed,#f8f8f7 42%,#e3e3e1);box-shadow:inset 0 0 0 1px #fff,inset 0 -14px 24px rgba(0,0,0,.04)}
-.oh .pn.tile{background:#ccc center/cover no-repeat;box-shadow:inset 0 0 0 2px rgba(255,255,255,.6)}
-.oh .pn.drk{background:linear-gradient(90deg,#2c2c2c,#8d8d8d 65%,#d9d9d7)}
-.oh .pn .ct{position:absolute;inset:0;transition:opacity .35s}
-.oh .bk .pn .ct{opacity:0}
-.oh .bk .pn,.oh .bk .pn.tile,.oh .bk .pn.drk{background:#ebebe9!important;box-shadow:none}
-.oh .pn i{position:absolute;left:20px;top:50%;width:27px;height:27px;margin-top:-13.5px;border-radius:8px;display:grid;place-items:center;box-shadow:inset 0 1px 0 rgba(255,255,255,.55)}
-.oh .pn i svg{width:13px;height:13px}
-.oh .pn b{position:absolute;left:58px;font-size:19.5px;font-weight:500;letter-spacing:-.025em;color:#191919;line-height:20px}
-.oh .pn small{position:absolute;left:58px;font-size:10.4px;color:#7d7c79;letter-spacing:-.005em;white-space:nowrap}
-.oh .ic-g{background:linear-gradient(150deg,#e2fc94,#acdf40)}.oh .ic-p{background:linear-gradient(150deg,#d2c3ff,#9c84f4)}.oh .ic-o{background:linear-gradient(150deg,#ffc996,#ff964a)}.oh .ic-b{background:linear-gradient(150deg,#b9d4ff,#5e8ff0)}.oh .ic-k{background:linear-gradient(150deg,#ffc0d2,#ef6f98)}.oh .ic-t{background:linear-gradient(150deg,#a8f0de,#38c4a2)}
-.oh .lines{left:0;top:0;width:1440px;height:981px;pointer-events:none;overflow:visible}
-.oh .lines path{fill:none;stroke:#cfcdc8;stroke-width:1.1}
-.oh .lines .pulse{stroke:#8f8d88;stroke-width:1.4;stroke-linecap:round;stroke-dasharray:26 600;animation:oh-pulse 5.5s cubic-bezier(.45,0,.3,1) 2.6s infinite both}
-.oh .lines .pulse.r{animation-delay:4.4s}
-
-/* floating cards */
 .oh .note{position:absolute;border-radius:24px;background:#fdfdfc;box-shadow:0 1px 0 rgba(255,255,255,.9) inset,0 0 0 1px rgba(0,0,0,.035),0 22px 40px -22px rgba(40,35,25,.28)}
 .oh .noteL{left:110px;top:264px;width:201px;height:197px;transform:rotate(-6deg)}
 .oh .noteR{left:1137px;top:366px;width:187px;height:185px;transform:rotate(8deg);border-radius:22px}
-.oh .noteL .wave{position:absolute;left:30px;top:31px;width:33px;height:33px;border-radius:50%;background:#f0efec;display:flex;align-items:center;justify-content:center;gap:2.4px}
-.oh .wave b{width:2px;border-radius:2px;background:#151515;animation:oh-eq 1.2s ease-in-out infinite}
-.oh .wave b:nth-child(1){height:5px;animation-delay:-.2s}.oh .wave b:nth-child(2){height:11px;animation-delay:-.5s}.oh .wave b:nth-child(3){height:16px;animation-delay:-.1s}.oh .wave b:nth-child(4){height:11px;animation-delay:-.7s}.oh .wave b:nth-child(5){height:5px;animation-delay:-.35s}
-.oh .note h4{position:absolute;font-size:17px;line-height:20px;font-weight:500;letter-spacing:-.025em;color:#151515}
-.oh .note p{position:absolute;font-size:13.5px;line-height:17px;color:#8c8b88;letter-spacing:-.01em}
-.oh .noteL h4{left:31px;top:83px;font-size:17.5px;line-height:20.5px}.oh .noteL p{left:31px;top:128px}
-.oh .noteR h4{left:27px;top:81px;font-size:17.5px;line-height:20.5px}.oh .noteR p{left:25px;top:129px}
-.oh .stack{position:absolute;left:30px;top:26px;display:flex}
-.oh .stack i{width:30px;height:30px;border-radius:50%;background:#ccc center/cover;box-shadow:0 0 0 2px #fdfdfc;margin-right:-8px;filter:grayscale(.25)}
-.oh .stack i.plus{background:#fff;display:grid;place-items:center;font-style:normal;font-size:17px;font-weight:300;color:#222;box-shadow:0 4px 12px -4px rgba(0,0,0,.18),0 0 0 2px #fdfdfc;filter:none}
-
-/* badge */
-.oh .badge{left:1265px;top:165px;width:90px;height:90px}
-.oh .badge .orb{width:90px;height:90px;animation:oh-spin 22s linear infinite}
-.oh .badge text{font-family:"Orbit Inter",Inter,sans-serif;font-size:8.6px;font-weight:600;letter-spacing:.2em;fill:#232323}
-.oh .badge .star{position:absolute;left:30.5px;top:30.5px;width:29px;height:29px}
-
-/* motion */
 @keyframes oh-rise{from{opacity:0;translate:0 18px;filter:blur(12px)}to{opacity:1;translate:0 0;filter:blur(0)}}
 @keyframes oh-drop{from{opacity:0;transform:translateY(-12px)}to{opacity:1;transform:none}}
 @keyframes oh-head{from{opacity:0;transform:translateY(70px) scale(.96);filter:blur(14px)}to{opacity:1;transform:none;filter:none}}
@@ -56,32 +13,14 @@
 @keyframes oh-popR{from{opacity:0;transform:rotate(18deg) translate(30px,20px) scale(.86);filter:blur(8px)}to{opacity:1;transform:rotate(8deg);filter:none}}
 @keyframes oh-floatA{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -9px;rotate:-1.2deg}}
 @keyframes oh-floatB{0%,100%{translate:0 0;rotate:0deg}50%{translate:0 -8px;rotate:1.4deg}}
-@keyframes oh-draw{from{stroke-dashoffset:var(--len)}to{stroke-dashoffset:0}}
-@keyframes oh-pulse{0%{stroke-dashoffset:26;opacity:0}8%{opacity:1}55%{opacity:1}70%,100%{stroke-dashoffset:-330;opacity:0}}
-@keyframes oh-spin{to{transform:rotate(360deg)}}
-@keyframes oh-twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(.78) rotate(45deg)}}
-@keyframes oh-eq{0%,100%{transform:scaleY(1)}50%{transform:scaleY(.45)}}
-@keyframes oh-pop{from{opacity:0;transform:scale(.6)}to{opacity:1;transform:none}}
-@keyframes oh-ringin{from{transform:translateY(60px) scale(.72)}to{transform:none}}
-@keyframes oh-facein{from{opacity:0}to{opacity:1}}
 .oh .in-nav{animation:oh-drop .8s cubic-bezier(.2,.8,.2,1) calc(var(--intro) + .1s) both}
 .oh .h1 .l1{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) calc(var(--intro) + .25s) both}
 .oh .h1 .l2{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) calc(var(--intro) + .42s) both}
 .oh .sub{animation:oh-rise .9s cubic-bezier(.2,.8,.2,1) calc(var(--intro) + .62s) both}
 .oh .go{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) calc(var(--intro) + .78s) both}
-.oh .watch{animation:oh-rise .8s cubic-bezier(.2,.8,.2,1) calc(var(--intro) + .86s) both}
 .oh .man{animation:oh-head 1.5s cubic-bezier(.2,.8,.2,1) calc(var(--intro) + .45s) both}
-.oh .ringwrap{animation:oh-ringin 1.8s cubic-bezier(.2,.8,.2,1) calc(var(--intro) + .7s) both}
-.oh .st,.oh .path{animation:oh-facein 1.2s ease calc(var(--intro) + .9s) both}
 .oh .noteL{animation:oh-popL 1.1s cubic-bezier(.2,1.25,.35,1) calc(var(--intro) + 1.05s) both}
 .oh .noteR{animation:oh-popR 1.1s cubic-bezier(.2,1.25,.35,1) calc(var(--intro) + 1.2s) both}
-.oh .noteL .float{animation:oh-floatA 6s ease-in-out 2.2s infinite}
-.oh .noteR .float{animation:oh-floatB 6.8s ease-in-out 2.6s infinite}
-.oh .float{position:absolute;inset:0;border-radius:inherit}
-.oh .lines .guide{stroke-dasharray:var(--len);animation:oh-draw 1.3s cubic-bezier(.5,0,.2,1) calc(var(--intro) + 1.5s) both}
-.oh .badge{animation:oh-pop .9s cubic-bezier(.2,1.3,.4,1) calc(var(--intro) + 1s) both}
-.oh .badge .star,.oh .br-star{animation:oh-twinkle 4s ease-in-out 2s infinite}
-.oh .corner{animation:oh-rise 1s cubic-bezier(.2,.8,.2,1) calc(var(--intro) + 1.25s) both}
 .oh{--intro:4.48s;--scale:1;--edge:5.8vw;--paper:#fbfaf7;position:relative;isolation:isolate;overflow:hidden;background:var(--paper);color:#141414;font:400 16px/1.35 "Orbit Inter",Arial,sans-serif;display:flex;flex-direction:column;min-height:100svh}
 .oh .abs{position:absolute}
 .oh .orbit-stage{position:absolute;bottom:0;left:50%;margin-left:-720px;width:1440px;height:981px;transform-origin:bottom center;transform:scale(var(--scale));pointer-events:none}
@@ -115,15 +54,14 @@
 .oh nav a{padding:7px 16px;border-radius:30px;font-weight:500;white-space:nowrap}
 .oh nav a:hover,.oh nav a:focus-visible{background:white;box-shadow:0 3px 8px #0001;opacity:1}
 .oh .mobile-nav{display:none}
-.oh .app,.oh .go,.oh .watch{background:#151515;color:white;padding:11px 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:50px;font-weight:500}
+.oh .app,.oh .go{background:#151515;color:white;padding:11px 22px;display:inline-flex;align-items:center;justify-content:center;gap:10px;border-radius:50px;font-weight:500}
 .oh .oh-copy{text-align:center;position:relative;z-index:2;margin:auto;padding-top:clamp(22px,2.9vw,54px);max-width:70vw}
 .oh h1{font:500 clamp(62px,7vw,136px)/.91 "Orbit Newsreader",Georgia,serif;letter-spacing:-.063em}
 .oh h1 span,.oh h1 em{display:block}
 .oh h1 em{font-weight:400}
 .oh .sub{font-size:clamp(15px,1.15vw,20px);color:#676661;max-width:45ch;margin:18px auto 23px;text-wrap:balance;letter-spacing:-.012em}
 .oh .hero-actions{display:flex;justify-content:center;gap:14px}
-.oh .go,.oh .watch{height:48px;min-width:160px;font-size:15px;box-shadow:0 12px 24px -14px #0006}
-.oh .watch{background:white;color:#141414;border:1px solid #edece7;box-shadow:0 8px 18px -12px #0003}
+.oh .go{height:48px;min-width:160px;font-size:15px;box-shadow:0 12px 24px -14px #0006}
 .oh .hero-actions>*:hover{opacity:1;transform:scale(1.05)}
 .oh.skip{--intro:-8s}
 .oh.skip :is(.signature,.scribble,.ink){animation:none}
@@ -142,16 +80,15 @@
  .oh nav{display:none;top:65px;width:90vw;border-radius:20px;box-shadow:0 12px 26px #0002}
  .oh nav.open{display:grid;grid-template-columns:1fr 1fr}
  .oh nav a{padding:14px;text-align:center}
- .oh .lines,.oh .note,.oh .badge{display:none}
+ .oh .note{display:none}
  .oh .oh-copy{max-width:95vw;padding-top:24px}
  .oh h1{font-size:min(13.6vw,82px);line-height:.98}
  .oh .sub{max-width:min(85vw,38ch);font-size:15px;margin-block:20px 24px}
  .oh .hero-actions{gap:9px}
- .oh .go,.oh .watch{padding:11px 15px;min-width:0;font-size:14px;height:44px}
+ .oh .go{padding:11px 15px;min-width:0;font-size:14px;height:44px}
 }
-@media(prefers-reduced-motion:reduce){.oh .jump,.oh .lines .pulse{display:none}}
+@media(prefers-reduced-motion:reduce){.oh .jump{display:none}}
 
-.oh .lines{animation:oh-facein .5s calc(var(--intro) + 1.15s) both}
 .oh .note .stack{left:26px}
 .oh .note p{color:#696865}
 .oh .jump:focus-visible{animation:none}
@@ -159,3 +96,14 @@
 .oh header{animation-name:oh-drop,oh-reveal;animation-duration:.8s,.01s;animation-delay:calc(var(--intro) + .1s),var(--intro)}
 @keyframes oh-reveal{from{visibility:hidden}to{visibility:visible}}
 @media(max-width:359px){.oh .app{font-size:12px;padding:10px 12px;gap:6px}.oh header{gap:9px}}
+
+.oh .h1>*{display:inline}
+.oh .oh-copy{max-width:90vw}
+.oh .note{padding:16px;display:grid;grid-template-rows:1fr auto auto;gap:4px;overflow:hidden}
+.oh .note img{width:100%;height:100%;min-height:0;object-fit:contain}
+.oh .note strong,.oh .note small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oh .note strong{margin-top:7px;letter-spacing:-.04em}
+.oh .note small{font-size:12px;color:#686766}
+.oh .noteL{top:318px}
+.oh .noteR{top:360px}
+@media(max-width:759px){.oh .note{display:none}.oh h1{font-size:min(12vw,80px)}}

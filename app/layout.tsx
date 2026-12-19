@@ -1,6 +1,6 @@
 import "./globals.css"
 const title="Tomás Miguel | Criação de sites e aplicações web em Portugal"
-const description="Design e desenvolvimento de sites, reservas online e aplicações à medida. Explora os projetos Classic Barber, Bisito e Xatura e pede um orçamento."
+const description="Design e desenvolvimento de sites, reservas online e aplicações à medida. Explora os projetos e pede um orçamento."
 import {url} from "./site"
 export const metadata={metadataBase:new URL(url),title,description,alternates:{canonical:url},icons:{icon:'/favicon.svg'},openGraph:{title,description,url,locale:'pt_PT',images:[url+'/orbit/man.webp']}}
 export default function Layout({children}:{children:React.ReactNode}){

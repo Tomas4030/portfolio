@@ -1,0 +1,24 @@
+.admin{min-height:100svh;background:#f7f6f2;color:#161616;padding:0 5vw 60px;overflow:visible;font:16px/1.45 system-ui,sans-serif}
+.admin button,.admin a{background:#fff;border:1px solid #d5d4ce;border-radius:10px;padding:10px 16px;font-weight:550;font-size:14px}
+.admin .publish,.admin [aria-pressed=true],.admin .login button{background:#171717;color:white}
+.admin h1{font-size:clamp(23px,3vw,34px);letter-spacing:-.04em;margin-right:auto}
+.admin header,.admin .tools{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.admin header{position:sticky;top:0;background:#f7f6f2;border-bottom:1px solid #dedcd5;z-index:3;padding:18px 0}
+.admin [role=status]{width:100%;font-size:14px;color:#974131;min-height:20px}
+.admin .workspace{display:grid;grid-template-columns:24% 1fr;gap:5%;max-width:1180px;margin:32px auto}
+.admin aside{display:grid;align-content:start;gap:8px;min-width:0}
+.admin aside button{text-align:left;overflow-wrap:anywhere}
+.admin section,.admin .photo>*{min-width:0}
+.admin label{display:block;font-weight:600;font-size:14px;margin:16px 0}
+.admin input:not([hidden]),.admin textarea,.admin select{width:100%;font-weight:400;font-size:16px;display:block;padding:12px;background:white;border-radius:9px;border:1px solid #d5d4ce;margin-top:6px;color:#111}
+.admin .photo{display:grid;grid-template-columns:25% 1fr;gap:20px;align-items:center;margin-top:16px;border-top:1px solid #dedcd5;padding-bottom:12px}
+.admin .photo img{width:100%;height:130px;object-fit:contain}
+.admin .remove{color:#a12924;margin-left:auto}
+.admin .login{display:block;max-width:425px;margin:auto;padding-top:22svh}
+.admin small{display:block;font-size:14px;color:#61615d;margin-top:12px}
+@media(max-width:750px){
+ .admin .workspace,.admin .photo{display:block}
+ .admin aside{margin-bottom:20px}
+ .admin header h1{width:100%}
+ .admin button,.admin a{padding:9px 11px}
+}

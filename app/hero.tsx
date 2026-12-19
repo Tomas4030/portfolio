@@ -1,97 +1,15 @@
 'use client'
-import {useEffect,useRef,useState,type CSSProperties} from 'react'
+import {useEffect,useRef,useState} from 'react'
 import './orbit.css'
 
-const IMG={man:'/orbit/man.webp',m:'/work/barber.webp',n:'/work/nico.webp',h:'/work/hero.webp'}
-const CHAT = '<svg viewBox="0 0 12 12"><path d="M6 1.3C3.2 1.3 1.2 3.1 1.2 5.4c0 1.2.6 2.3 1.6 3l-.4 2 2.1-1.1c.5.1 1 .2 1.5.2 2.8 0 4.8-1.8 4.8-4.1S8.8 1.3 6 1.3z" fill="#fff"/></svg>';
-type Panel = [number, number, number, number, string, any?];
-// [angle, arc, y, height, kind, extra]
-const P: Panel[] = [[-18.1,33.5,-34.3,84.2,'card',['ic-g','Design','Do esboço ao ecrã','h']],
-  [-4.9,29.2,102,74.5,'card',['ic-p','Código','React e Next.js']],
-  [47.3,38.9,43.6,74.1,'card',['ic-o','Reservas','Classic Barber']],
-  [-41.5,29.6,86.4,89.7,'tile','m'],[44.3,29,157.6,75.6,'tile','n'],
-  [-103.8,24,-30,92,'card',['ic-b','Apps','Web e mobile']],[112.6,20.8,-22,90,'drk'],[-105.2,21,90.9,73,'tile','h'],
-  [-127.3,16,72.5,78,'glass'],[115.5,25,120,70,'card',['ic-k','Bisito','Fidelização']],[150,22,-30,92,'card',['ic-t','Xatura','Finanças']],
-  [178,26,70,84,'tile','m'],[-150,22,-25,100,'glass'],[-175,18,150,50,'glass']];
+import type {Project} from './projects'
 
-function inner(k: string, x: any, W: string, H: number) {
-  if (k === 'card') { const hz = x[3] ? 'background:linear-gradient(90deg,rgba(251,251,250,.96) 38%,rgba(251,251,250,.3)),url(' + IMG.h + ') center/cover;' : '';
-    return '<div class="pn glass" style="width:' + W + 'px;height:' + H + 'px;' + hz + '"><div class="ct"><i class="' + x[0] + '">' + CHAT + '</i><b style="top:' + (H / 2 - 21) + 'px">' + x[1] + '</b><small style="top:' + (H / 2 + 4) + 'px">' + x[2] + '</small></div></div>'; }
-  if (k === 'tile') return '<div class="pn tile" style="width:' + W + 'px;height:' + H + 'px;background-image:url(' + (IMG as any)[x] + ');background-position:' + (x === 'n' ? '70% 100%' : '50% 40%') + '"></div>';
-  return '<div class="pn ' + k + '" style="width:' + W + 'px;height:' + H + 'px"></div>';
-}
-
-
-function Orbit(){
- const spinRef=useRef<HTMLDivElement>(null)
- useEffect(()=>{
-    const spin=spinRef.current!,ringSeconds=46
-    const R = 339, MAXSTEP = 5, SPEED = 360 / ringSeconds;
-    spin.innerHTML = "";
-    spin.parentNode!.querySelector(".path")?.remove();
-    const path = document.createElement("div"); path.className = "path";
-    path.style.cssText = "width:" + 2 * (R + 3) + "px;height:" + 2 * (R + 3) + "px;left:" + -(R + 3) + "px;top:" + -(R + 3) + "px;transform:translateY(-52px) rotateX(90deg)";
-    spin.parentNode!.insertBefore(path, spin);
-    const panels = P.map((p) => {
-      const phi = p[0], arc = p[1], y = p[2], H = p[3], k = p[4], n = Math.ceil(arc / MAXSTEP), d = arc / n, rad = Math.PI / 180,
-        W = R * arc * rad, slice = W / n, chord = 2 * R * Math.sin(d * rad / 2) + 1.2, el = document.createElement("div");
-      let html = "";
-      el.className = "pnl";
-      for (let i = 0; i < n; i++) {
-        const a = phi - arc / 2 + d * (i + .5);
-        html += '<div class="st" style="width:' + chord.toFixed(2) + 'px;height:' + H + 'px;left:' + (-chord / 2).toFixed(2) + 'px;top:' + (y - H / 2) + 'px;transform:rotateY(' + a.toFixed(3) + 'deg) translateZ(' + (R * Math.cos(d * rad / 2)).toFixed(2) + 'px)"><div style="position:absolute;top:0;left:' + (-(i * slice) - (chord - slice) / 2).toFixed(2) + 'px">' + inner(k, p[5], W.toFixed(1), H) + '</div></div>';
-      }
-      el.innerHTML = html; spin.appendChild(el);
-      return { el, phi, back: null as boolean | null };
-    });
-    const place = (a: number) => {
-      spin.style.transform = "rotateY(" + a.toFixed(2) + "deg)";
-      panels.forEach((p) => { const b = Math.cos((p.phi + a) * Math.PI / 180) < 0.02; if (b !== p.back) { p.back = b; p.el.classList.toggle("bk", b); } });
-    }
-    place(0)
-    const reduce=matchMedia('(prefers-reduced-motion: reduce)')
-    let raf=0,visible=false,last=0,angle=0
-    function tick(now:number){
-      if(now-last>=33){
-        angle+=Math.min(50,now-last)*SPEED/1000
-        place(angle)
-        last=now
-      }
-      raf=requestAnimationFrame(tick)
-    }
-    function sync(){
-      cancelAnimationFrame(raf)
-      if(visible&&!reduce.matches)raf=requestAnimationFrame(tick)
-    }
-    const io=new IntersectionObserver(([entry])=>{visible=entry.isIntersecting;sync()})
-    io.observe(spin.closest('.oh')!)
-    reduce.addEventListener('change',sync)
-    return ()=>{io.disconnect();reduce.removeEventListener('change',sync);cancelAnimationFrame(raf);path.remove()}
- },[])
+function Portrait({projects}:{projects:Project[]}){
  return <div className="orbit-stage" aria-hidden="true">
-        <svg className="abs lines" viewBox="0 0 1440 981">
-          <path className="guide" style={{ "--len": "240" } as CSSProperties} d="M219 446C219 520 262 598 420 612" />
-          <path className="guide" style={{ "--len": "230" } as CSSProperties} d="M1216 548C1214 604 1176 646 1016 662" />
-          <path className="pulse" d="M219 446C219 520 262 598 420 612" />
-          <path className="pulse r" d="M1216 548C1214 604 1176 646 1016 662" />
-        </svg>
-        <div className="abs scene"><div className="world">
-          <img className="man" src={IMG.man} alt="" />
-          <div className="ringwrap"><div className="orb"><div className="spin" ref={spinRef} /></div></div>
-        </div></div>
-        <div className="abs badge">
-          <svg className="orb" viewBox="0 0 90 90"><defs><path id="oh-circ" d="M45 45m-36 0a36 36 0 1 1 72 0a36 36 0 1 1 -72 0" /></defs>
-            <text><textPath href="#oh-circ" startOffset="0" textLength="222">TOMÁS MIGUEL • PORTUGAL • WEB •</textPath></text></svg>
-          <svg className="star" viewBox="-15 -15 30 30"><path d="M0-15C1-4 3-1.6 13 0C3 1.6 1 4 0 15C-1 4-3 1.6-13 0C-3-1.6-1-4 0-15Z" fill="#141414" /></svg>
-        </div>
-    <div className="note noteL">
-      <span className="wave"><b/><b/><b/><b/><b/></span>
-      <h4>Classic Barber</h4><p>Do corte à hora,<br/>numa só reserva.</p>
-    </div>
-    <div className="note noteR">
-      <span className="stack">{['nico','cartao','balcao'].map(img=><i key={img} style={{backgroundImage:'url(/work/'+img+'.webp)'}}/>)}</span>
-      <h4>Bisito</h4><p>O cartão de cliente<br/>no telemóvel.</p>
-    </div>
+   <img className="man" src="/orbit/man.webp" alt="" fetchPriority="high"/>
+   {projects.slice(0,2).map((p,i)=><div key={p.id} className={'note '+(i?'noteR':'noteL')}>
+     <img src={p.photos[0].src} alt=""/><strong>{p.title}</strong><small>{p.category}</small>
+   </div>)}
  </div>
 }
 
@@ -122,7 +40,7 @@ function Signature(){
  </svg>
 }
 
-export function Hero(){
+export function Hero({projects}:{projects:Project[]}){
  const [skip,setSkip]=useState(false)
  const [run,replay]=useState(0)
  const [menu,setMenu]=useState(false)
@@ -156,18 +74,17 @@ export function Hero(){
    <header className="in-nav">
      <button className="mobile-nav" aria-expanded={menu} onClick={()=>setMenu(!menu)}>{menu?'Fechar':'Menu'}</button>
      <nav className={menu?'open':''} onClick={()=>setMenu(false)}>
-       <a href="#sobre">Sobre mim</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#contacto">Contacto</a>
+       <a href="#sobre">Sobre mim</a><a href="#servicos">Serviços</a>{projects.length>0&&<a href="#projetos">Projetos</a>}<a href="#contacto">Contacto</a>
      </nav>
      <button className="app" onClick={()=>document.querySelector<HTMLDialogElement>('#pedido')?.showModal()}>Vamos falar <svg width="12" height="12" viewBox="0 0 12 12" fill="none" stroke="currentColor" strokeWidth="1.5" aria-hidden="true"><path d="M1 11 11 1M2 1h9v9"/></svg></button>
    </header>
    <div className="oh-copy">
-     <h1 className="h1"><span className="l1">Tomás Miguel</span> <em className="l2">Design e código.</em></h1>
+     <h1 className="h1"><span className="l1">Design</span> <em className="l2">e código.</em></h1>
      <p className="sub">Crio sites e aplicações para negócios em Portugal, do primeiro esboço ao lançamento.</p>
      <div className="hero-actions">
-       <a className="go" href="#projetos">Ver projetos →</a>
-       <button className="watch" onClick={()=>document.querySelector<HTMLButtonElement>('.reel')?.click()}><svg viewBox="0 0 20 20" width="21" aria-hidden="true"><circle cx="10" cy="10" r="10"/><path fill="white" d="M8 6v8l6-4Z"/></svg>Ver vídeo</button>
+       <a className="go" href={projects.length?'#projetos':'#servicos'}>{projects.length?'Ver projetos':'Ver serviços'} →</a>
      </div>
    </div>
-   <Orbit/>
+   <Portrait projects={projects}/>
  </section>
 }
