@@ -97,7 +97,7 @@ return <><button className="ask" onClick={()=>dialog.current?.showModal()}>Pedir
 {status==='ok'?<p role="status">Pedido recebido. Obrigado por partilhares a tua ideia! Vou responder por email.</p>:<form onSubmit={async e=>{
 e.preventDefault();const body=Object.fromEntries(new FormData(e.currentTarget));set('busy')
 try{const r=await fetch('/api/pedidos',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})
-set(r.ok&&(await r.json()).ok?'ok':r.status===429?'Espera uma hora antes de tentar novamente.':'Confirma os dados e tenta novamente.')}catch{set('Falha na ligação. Tenta novamente.')}
+set(r.ok&&(await r.json()).ok?'ok':r.status>=500?'Não foi possível guardar o pedido. Tenta novamente mais tarde.':r.status===429?'Espera uma hora antes de tentar novamente.':'Confirma os dados e tenta novamente.')}catch{set('Falha na ligação. Tenta novamente.')}
 }}>
 <label>Nome<input name="nome" required autoComplete="name" maxLength={100}/></label>
 <label>Email<input name="email" type="email" required autoComplete="email" maxLength={254}/></label>
