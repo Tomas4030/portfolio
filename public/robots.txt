@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://tomas-miguel-portfolio.mixedcoil8.chatgpt.site/sitemap.xml
