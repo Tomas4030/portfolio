@@ -9,29 +9,6 @@ function Talk(){
  return <button className="cta" onClick={()=>document.querySelector<HTMLDialogElement>('#pedido')?.showModal()}>Contacta-me</button>
 }
 
-export function Hero(){
- const magnet=useRef<HTMLDivElement>(null)
- function reset(){
-   const img=magnet.current!.firstElementChild as HTMLElement
-   img.style.transitionDuration='600ms'
-   img.style.transform=''
- }
- return <section className="hero" onPointerLeave={reset} onPointerMove={e=>{
-   if(e.pointerType!=='mouse'||matchMedia('(prefers-reduced-motion: reduce)').matches)return
-   const box=magnet.current!,b=box.getBoundingClientRect()
-   const x=e.clientX-b.left-b.width/2,y=e.clientY-b.top-b.height/2
-   if(Math.abs(x)>b.width/2+150||Math.abs(y)>b.height/2+150)return reset()
-   const img=box.firstElementChild as HTMLElement
-   img.style.transitionDuration='300ms'
-   img.style.transform='translate3d('+x/3+'px,'+y/3+'px,0)'
- }}>
-   <nav><a href="#sobre">Sobre mim</a><a href="#servicos">Serviços</a><a href="#projetos">Projetos</a><a href="#contacto">Contacto</a></nav>
-   <h1>Sou o Tomás</h1>
-   <div className="portrait" ref={magnet}><img src="/jack/portrait.webp" alt="" fetchPriority="high"/></div>
-   <div className="base"><p>Desenho e desenvolvo sites e aplicações à medida do teu negócio.</p><Talk/></div>
- </section>
-}
-
 const bio='Sou o Tomás Miguel, designer e programador web em Portugal. Gosto de pegar em tarefas do dia a dia, como marcar um corte de cabelo ou organizar as faturas do mês, e torná-las mais simples. Desenho os ecrãs, escrevo o código e acompanho o lançamento.'
 export function Introduction(){
  const root=useRef<HTMLDivElement>(null)

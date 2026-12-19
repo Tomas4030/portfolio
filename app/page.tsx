@@ -1,4 +1,5 @@
-import {Hero,Introduction,Portfolio,Contact} from './ui'
+import {Hero} from './hero'
+import {Introduction,Portfolio,Contact} from './ui'
 
 const services = [
   ['Web design','Desenho a navegação, os ecrãs e as interações. Testamos o percurso num protótipo antes de começar a programar.'],

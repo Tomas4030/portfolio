@@ -4,7 +4,7 @@
 @font-face{font-family:Kanit;src:url(/jack/kanit-latin-900-normal.woff2) format('woff2');font-weight:900;font-display:swap}
 :root{--ink:#0c0c0c;--hair:#dddce3;--blue:#7621b0;--hover:#571692;--grey:#676579;--ease:cubic-bezier(.2,.8,.2,1);--pad:clamp(24px,3vw,40px);--round:clamp(40px,5vw,60px);font:16px/1.5 Kanit,Arial,sans-serif;color:#d7e2ea;background:var(--ink);scroll-behavior:smooth}
 *{box-sizing:border-box}
-body,h1,h2,h3,p{margin:0}
+body,h2,h3,p{margin:0}
 main{overflow-x:clip}
 button,input,textarea,a{font:inherit;color:inherit;border:0;background:none;text-decoration:none;padding:0}
 button,a{cursor:pointer;transition:opacity .2s,transform .3s var(--ease),background .25s}
@@ -12,20 +12,11 @@ button:disabled{opacity:.55;cursor:default}
 button:hover,a:hover{opacity:.7}
 :focus-visible{outline:3px solid #e362cf;outline-offset:4px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-.hero{height:100svh;min-height:520px;display:flex;flex-direction:column;position:relative;overflow:clip}
-nav,.base,footer,.summary,.actions,.filmLinks{display:flex;align-items:center;justify-content:space-between}
-nav,.base{margin-inline:var(--pad);position:relative;z-index:2;text-transform:uppercase}
-nav{padding-top:clamp(24px,2.4vw,32px);font-size:clamp(14px,1.6vw,22.4px);letter-spacing:.05em;font-weight:500;animation:enter .7s var(--ease) both;--y:-20px}
-h1,h2,.service>b,.summary>b{font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:-.025em}
-h1,h2{text-align:center;background:linear-gradient(180deg,#646973,#bbccd7);background-clip:text;color:transparent}
-h1{font-size:15.7vw;letter-spacing:-.022em;white-space:nowrap;margin-top:.7vw;padding-right:.05em;animation:enter .8s .15s var(--ease) both;--y:40px}
-.portrait{position:absolute;width:min(520px,50vw,61svh);left:50%;translate:-50% 0;bottom:0;pointer-events:none;animation:enter .85s .6s var(--ease) both;--y:30px}
-.portrait img{width:100%;display:block;transition:transform .3s ease-out}
-.base{margin-top:auto;margin-bottom:var(--pad);align-items:end}
-.base p{font-size:clamp(12px,1.4vw,24px);max-width:min(23vw,260px);font-weight:300;letter-spacing:.025em;line-height:1.375;animation:enter .65s .35s var(--ease) both}
+footer,.summary,.actions,.filmLinks{display:flex;align-items:center;justify-content:space-between}
+h2,.service>b,.summary>b{font-weight:900;line-height:1;text-transform:uppercase;letter-spacing:-.025em}
+h2{text-align:center;background:linear-gradient(180deg,#646973,#bbccd7);background-clip:text;color:transparent}
 .cta,.ask,.outline{display:inline-flex;align-items:center;gap:12px;justify-content:center;padding:16px 48px;text-transform:uppercase;letter-spacing:.1em;font-size:16px;font-weight:500;border-radius:100px}
 .cta,.ask{background:linear-gradient(123deg,#18011f 7%,#b600a8 37%,#7621b0 72%,#be4c00);color:white;box-shadow:0 4px 4px #b501a740,inset 4px 4px 12px #7721b1;outline:2px solid white;outline-offset:-3px}
-.base .cta{animation:enter .65s .5s var(--ease) backwards}
 .cta:hover,.ask:hover{opacity:1;transform:scale(1.05)}
 .cta:focus-visible,.ask:focus-visible{outline-offset:4px}
 @keyframes enter{from{opacity:0;transform:translateY(var(--y,20px))}to{opacity:1;transform:translateY(0)}}
@@ -118,10 +109,8 @@ body:has(dialog[open]){overflow:hidden}
 .wide{grid-column:1/-1}
 input:not([type=radio]),textarea{margin-top:5px;border-radius:6px}
 @media(max-width:1023px){
- .portrait{width:min(440px,51vw,63svh)}
  .cta,.ask,.outline{font-size:14px;padding:14px 30px}
  .actions{flex-direction:column-reverse;gap:10px}
- .base p{max-width:26vw}
 }
 @media(max-width:767px){
  .cta,.ask,.outline{font-size:12px;padding:12px 24px}
@@ -135,11 +124,6 @@ input:not([type=radio]),textarea{margin-top:5px;border-radius:6px}
  form{grid-template-columns:1fr;gap:12px}
 }
 @media(max-width:639px){
- nav{font-size:clamp(10px,3.1vw,14px);letter-spacing:.02em}
- h1{margin-top:24px}
- .portrait{width:min(78vw,360px,48svh);bottom:auto;top:51%;translate:-50% -50%}
- .base p{max-width:42vw;font-size:clamp(10px,3vw,12px)}
- .base .cta{padding:13px 20px;font-size:11px}
  #sobre{padding-block:140px}
  #sobre p{max-width:100%}
  .icon{width:21vw;height:21vw}
@@ -154,16 +138,9 @@ input:not([type=radio]),textarea{margin-top:5px;border-radius:6px}
  *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
  article{position:relative;top:auto!important}
 }
-@media(min-width:640px) and (max-aspect-ratio:1/1){
- .portrait{top:54%;bottom:auto;translate:-50% -50%;width:min(60vw,52svh)}
- .base p{max-width:34vw}
-}
-@media(min-aspect-ratio:2/1){
- h1{font-size:min(15.7vw,34svh)}
- .portrait{width:min(520px,51svh)}
-}
+
+
 @media(max-width:359px){
- .base .cta{font-size:10px;padding:12px 14px}
  .summary h3{font-size:21px}
  .outline{padding:10px 12px}
 }
